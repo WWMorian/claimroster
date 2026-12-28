@@ -1,0 +1,31 @@
+name: Test ClaimRoster
+"on": [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run unit, integration and process tests
+        run: python -m unittest discover -s tests -v
+      - name: Exercise the synthetic handoff
+        run: python examples/handoff.py
+      - name: Build and install from the checkout
+        run: python -m pip install --no-deps .
+      - name: Check both installed entry points
+        run: |
+          claimroster --version
+          python -m claimroster --help
