@@ -1,0 +1,36 @@
+# Private state, SQLite sidecars and local configuration
+.relay-ledger/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+*.bak
+*.env
+.env*
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*
+secrets*
+# Python, test and editor artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+venv/
+build/
+dist/
+*.whl
+.pytest_cache/
+.coverage*
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

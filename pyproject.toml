@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claimroster"
+version = "0.1.0rc2"
+description = "Advisory task handoffs and exclusive resource leases in a local SQLite ledger"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = ["Private :: Do Not Upload"]
+
+[project.scripts]
+claimroster = "claimroster.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["claimroster*"]
